@@ -3,9 +3,9 @@ import React, { useEffect, useRef, useState } from "react";
 import type { Task } from "../lib/types";
 
 type Props = {
-  open: boolean;           // Sichtbarkeit
-  task: Task | null;       // zu bearbeitender Task
-  onClose: () => void;     // schließen
+  open: boolean; // Sichtbarkeit
+  task: Task | null; // zu bearbeitender Task
+  onClose: () => void; // schließen
   onSave: (t: Partial<Task>) => Promise<void>; // speichern
 };
 
@@ -25,7 +25,10 @@ export default function EditTaskModal({ open, task, onClose, onSave }: Props) {
       setStatus(task.status);
       setDueDate(task.due_date ?? "");
     } else {
-      setTitle(""); setDescription(""); setStatus("offen"); setDueDate("");
+      setTitle("");
+      setDescription("");
+      setStatus("offen");
+      setDueDate("");
     }
   }, [task]);
 
@@ -35,13 +38,18 @@ export default function EditTaskModal({ open, task, onClose, onSave }: Props) {
     if (!dlg) return;
     if (open && !dlg.open) {
       dlg.showModal();
-      setTimeout(() => dlg.querySelector<HTMLInputElement>("input")?.focus(), 0); 
+      setTimeout(
+        () => dlg.querySelector<HTMLInputElement>("input")?.focus(),
+        0,
+      );
     }
     if (!open && dlg.open) dlg.close();
   }, [open]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
@@ -50,14 +58,26 @@ export default function EditTaskModal({ open, task, onClose, onSave }: Props) {
     e.preventDefault();
     if (!task) return;
     setSaving(true);
-    await onSave({ id: task.id, title, description, status, due_date: dueDate || null });
+    await onSave({
+      id: task.id,
+      title,
+      description,
+      status,
+      due_date: dueDate || null,
+    });
     setSaving(false);
   }
 
   return (
-    <dialog ref={ref} className="rounded-2xl p-0 backdrop:bg-black/40 shadow-2xl" aria-labelledby="edit-title">
+    <dialog
+      ref={ref}
+      className="rounded-2xl p-0 backdrop:bg-black/40 shadow-2xl"
+      aria-labelledby="edit-title"
+    >
       <form onSubmit={handleSubmit} className="p-6 w-[560px] space-y-3">
-        <h3 id="edit-title" className="text-lg font-semibold">Aufgabe bearbeiten</h3>
+        <h3 id="edit-title" className="text-lg font-semibold">
+          Aufgabe bearbeiten
+        </h3>
 
         {/* Titel */}
         <input

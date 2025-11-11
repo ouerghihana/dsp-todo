@@ -41,15 +41,22 @@ export function useTasks() {
 
   // 🔹 Statuswechsel-Logik
   const nextStatus = (s: Task["status"]): Task["status"] =>
-    s === "offen" ? "in_bearbeitung" : s === "in_bearbeitung" ? "erledigt" : "erledigt";
+    s === "offen"
+      ? "in_bearbeitung"
+      : s === "in_bearbeitung"
+        ? "erledigt"
+        : "erledigt";
 
-  // 🔹 Nächster Status 
+  // 🔹 Nächster Status
   async function handleNext(id: number) {
     const prev = [...tasks];
     const idx = tasks.findIndex((t) => t.id === id);
     if (idx === -1) return;
 
-    const updated: Task = { ...tasks[idx], status: nextStatus(tasks[idx].status) };
+    const updated: Task = {
+      ...tasks[idx],
+      status: nextStatus(tasks[idx].status),
+    };
     setTasks((list) => list.map((t) => (t.id === id ? updated : t)));
 
     try {
@@ -68,13 +75,13 @@ export function useTasks() {
     setEditOpen(true);
   }
 
-  // 🔹 Änderungen speichern 
+  // 🔹 Änderungen speichern
   async function saveEdit(patch: Partial<Task>) {
     if (!patch.id) return;
     const prev = [...tasks];
 
     setTasks((list) =>
-      list.map((t) => (t.id === patch.id ? ({ ...t, ...patch } as Task) : t))
+      list.map((t) => (t.id === patch.id ? ({ ...t, ...patch } as Task) : t)),
     );
 
     try {
@@ -150,6 +157,6 @@ export function useTasks() {
     // Toasts
     toasts,
     dismiss,
-     show, 
+    show,
   };
 }

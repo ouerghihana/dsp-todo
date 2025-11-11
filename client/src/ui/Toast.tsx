@@ -4,7 +4,7 @@ import type { ToastItem } from "../hooks/UseToast";
 // 🎨 Farbpalette je nach Typ
 const color = {
   info: "bg-sky-500/90 text-white",
-success: "bg-green-100 text-green-800 border border-green-300",
+  success: "bg-green-100 text-green-800 border border-green-300",
   error: "bg-rose-500/90 text-white",
 } as const;
 

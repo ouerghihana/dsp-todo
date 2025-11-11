@@ -6,13 +6,18 @@ import type { Task } from "../lib/types";
 function StatusChip({ status }: { status: Task["status"] }) {
   // 🔹 Farben + Labels je Status (hell, freundlich)
   const map: Record<Task["status"], { label: string; cls: string }> = {
-    offen:          { label: "Offen",           cls: "bg-gray-100 text-gray-700" },
-    in_bearbeitung: { label: "In Bearbeitung",  cls: "bg-blue-100 text-blue-700" },
-    erledigt:       { label: "Erledigt",        cls: "bg-green-100 text-green-700" },
+    offen: { label: "Offen", cls: "bg-gray-100 text-gray-700" },
+    in_bearbeitung: {
+      label: "In Bearbeitung",
+      cls: "bg-blue-100 text-blue-700",
+    },
+    erledigt: { label: "Erledigt", cls: "bg-green-100 text-green-700" },
   };
   const s = map[status];
   return (
-    <span className={`text-[11px] font-semibold px-2 py-1 rounded-full ${s.cls}`}>
+    <span
+      className={`text-[11px] font-semibold px-2 py-1 rounded-full ${s.cls}`}
+    >
       {s.label}
     </span>
   );
@@ -43,11 +48,13 @@ export default function TaskCard({ task, onNext, onEdit, onDelete }: Props) {
       <span
         aria-hidden="true"
         className={`absolute left-4 right-4 top-0 h-1 rounded-b-full
-          ${task.status === "erledigt"
-            ? "bg-green-300"
-            : task.status === "in_bearbeitung"
-            ? "bg-blue-300"
-            : "bg-gray-200"}`}
+          ${
+            task.status === "erledigt"
+              ? "bg-green-300"
+              : task.status === "in_bearbeitung"
+                ? "bg-blue-300"
+                : "bg-gray-200"
+          }`}
       />
 
       {/* 🔹 Inhalt: links Text, rechts Aktionen */}
@@ -56,7 +63,9 @@ export default function TaskCard({ task, onNext, onEdit, onDelete }: Props) {
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1">
             {/* Semantische Überschrift + Trunkierung bei langen Titeln */}
-            <h3 className="font-semibold text-gray-900 truncate">{task.title}</h3>
+            <h3 className="font-semibold text-gray-900 truncate">
+              {task.title}
+            </h3>
 
             {/* Status-Badge */}
             <StatusChip status={task.status} />

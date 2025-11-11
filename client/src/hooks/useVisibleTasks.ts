@@ -11,11 +11,13 @@ export function useVisibleTasks(
   filter: "all" | Task["status"],
   query: string,
   sortKey: SortKey,
-  sortDir: SortDir
+  sortDir: SortDir,
 ) {
   return useMemo(() => {
     // 1) Tab-Filter
-    let list = tasks.filter((t) => (filter === "all" ? true : t.status === filter));
+    let list = tasks.filter((t) =>
+      filter === "all" ? true : t.status === filter,
+    );
 
     // 2) Suche (case-insensitive in Titel + Beschreibung)
     const q = query.trim().toLowerCase();
@@ -23,7 +25,7 @@ export function useVisibleTasks(
       list = list.filter(
         (t) =>
           (t.title ?? "").toLowerCase().includes(q) ||
-          (t.description ?? "").toLowerCase().includes(q)
+          (t.description ?? "").toLowerCase().includes(q),
       );
     }
 
@@ -41,8 +43,12 @@ export function useVisibleTasks(
         return (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) * dir;
       }
       // due_date: Nullwerte ans Ende
-      const ad = a.due_date ? new Date(a.due_date).getTime() : Number.POSITIVE_INFINITY;
-      const bd = b.due_date ? new Date(b.due_date).getTime() : Number.POSITIVE_INFINITY;
+      const ad = a.due_date
+        ? new Date(a.due_date).getTime()
+        : Number.POSITIVE_INFINITY;
+      const bd = b.due_date
+        ? new Date(b.due_date).getTime()
+        : Number.POSITIVE_INFINITY;
       return (ad - bd) * dir;
     });
 

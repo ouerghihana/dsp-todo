@@ -4,7 +4,7 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   color: #1f2937;
 }
 /* 🔄 Einblend-Animation für Toasts */

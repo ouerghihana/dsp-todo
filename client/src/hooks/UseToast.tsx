@@ -26,7 +26,7 @@ export function useToast() {
         setToasts((prev) => prev.filter((t) => t.id !== id));
       }, ttl);
     },
-    []
+    [],
   );
 
   // Toast manuell entfernen (z. B. beim Klick)

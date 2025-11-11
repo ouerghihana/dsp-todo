@@ -4,8 +4,8 @@ import type { Task } from "../lib/types";
 
 type Props = {
   task: Task;
-  onChanged: (t: Task) => void;     // # Callback: Task wurde aktualisiert
-  onDeleted: (id: number) => void;  // # Callback: Task wurde gelöscht
+  onChanged: (t: Task) => void; // # Callback: Task wurde aktualisiert
+  onDeleted: (id: number) => void; // # Callback: Task wurde gelöscht
 };
 
 export default function TaskItem({ task, onChanged, onDeleted }: Props) {
@@ -18,7 +18,7 @@ export default function TaskItem({ task, onChanged, onDeleted }: Props) {
   const [status, setStatus] = useState<Task["status"]>(task.status);
   const [dueDate, setDueDate] = useState<string>(task.due_date ?? "");
 
-  const [busy, setBusy] = useState(false);           // # Button/Action-Disable
+  const [busy, setBusy] = useState(false); // # Button/Action-Disable
   const [error, setError] = useState<string | null>(null); // # Fehlermeldungen
 
   // # Wenn sich der Task von außen ändert (z. B. durch Liste/Reload), Felder neu setzen
@@ -41,7 +41,8 @@ export default function TaskItem({ task, onChanged, onDeleted }: Props) {
   async function remove() {
     // eslint-disable-next-line no-restricted-globals
     if (!confirm("Diesen Task wirklich löschen?")) return;
-    setBusy(true); setError(null);
+    setBusy(true);
+    setError(null);
     try {
       await api.delete(`tasks/${task.id}/`);
       onDeleted(task.id);
@@ -54,7 +55,8 @@ export default function TaskItem({ task, onChanged, onDeleted }: Props) {
 
   // # PATCH: Task (teilweise) aktualisieren
   async function save() {
-    setBusy(true); setError(null);
+    setBusy(true);
+    setError(null);
     try {
       const { data } = await api.patch<Task>(`tasks/${task.id}/`, {
         title,
@@ -62,8 +64,8 @@ export default function TaskItem({ task, onChanged, onDeleted }: Props) {
         status,
         due_date: dueDate || null,
       });
-      onChanged(data);       // # Elternliste informieren
-      setEditing(false);     // # Editor schließen
+      onChanged(data); // # Elternliste informieren
+      setEditing(false); // # Editor schließen
     } catch (err: any) {
       const msg =
         err?.response?.data?.title?.[0] ??
@@ -77,7 +79,8 @@ export default function TaskItem({ task, onChanged, onDeleted }: Props) {
 
   // # POST: Status weiterschalten (offen → in_bearbeitung → erledigt → offen)
   async function nextStatus() {
-    setBusy(true); setError(null);
+    setBusy(true);
+    setError(null);
     try {
       const { data } = await api.post<Task>(`tasks/${task.id}/next_status/`);
       onChanged(data);
@@ -101,7 +104,8 @@ export default function TaskItem({ task, onChanged, onDeleted }: Props) {
             <div className="text-sm text-gray-600">{task.description}</div>
           )}
           <div className="text-xs text-gray-500 mt-1">
-            Status: {task.status} {task.due_date ? `| Fällig: ${task.due_date}` : ""}
+            Status: {task.status}{" "}
+            {task.due_date ? `| Fällig: ${task.due_date}` : ""}
           </div>
           {error && <div className="text-xs text-red-600 mt-1">{error}</div>}
         </div>

@@ -1,4 +1,4 @@
-# To-Do App – Django REST + React (Fullstack Testprojekt)
+#  To-Do App – Django REST + React (Fullstack Testprojekt)
 
 Ein vollständiges Fullstack-Projekt mit **Django REST Framework** als Backend und **React + TypeScript** als Frontend.  
 Ziel: Eine To-Do-Anwendung mit CRUD-Funktionalitäten, Suche, Filter und Sortierung – inklusive moderner Benutzeroberfläche.
@@ -7,8 +7,9 @@ Ziel: Eine To-Do-Anwendung mit CRUD-Funktionalitäten, Suche, Filter und Sortier
 
 ##  Installation & Start
 
-### 🔹 Backend (Django)
+###  Backend (Django)
 
+```bash
 cd backend
 python -m venv .venv
 .venv\Scripts\activate
@@ -17,7 +18,8 @@ python manage.py migrate
 python manage.py runserver
 
 
-### 🔹 Frontend
+
+###  Frontend
 cd client
 npm install
 npm start
@@ -62,7 +64,7 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/tasks/<id>/" -Method DELETE
 
 ------------------------------------------------------------
 
-## 🧠 Features
+##  Features
 - Vollständiges CRUD-System (Create, Read, Update, Delete)
 - Suchfunktion (Titel & Beschreibung)
 - Sortierung nach Titel, Status oder Fälligkeitsdatum

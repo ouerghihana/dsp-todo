@@ -6,17 +6,25 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('todos', '0001_initial'),
+        ("todos", "0001_initial"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='task',
-            name='is_done',
+            model_name="task",
+            name="is_done",
         ),
         migrations.AddField(
-            model_name='task',
-            name='status',
-            field=models.CharField(choices=[('offen', 'Offen'), ('in_bearbeitung', 'In Bearbeitung'), ('erledigt', 'Erledigt')], default='offen', max_length=20),
+            model_name="task",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("offen", "Offen"),
+                    ("in_bearbeitung", "In Bearbeitung"),
+                    ("erledigt", "Erledigt"),
+                ],
+                default="offen",
+                max_length=20,
+            ),
         ),
     ]

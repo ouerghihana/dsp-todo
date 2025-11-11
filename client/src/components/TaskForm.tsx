@@ -8,7 +8,7 @@ export default function TaskForm({
   notify, //  toast function comes from parent
 }: {
   onCreated: (t: Task) => void;
-  notify: (msg: string, type?: "info" | "success" | "error") => void; 
+  notify: (msg: string, type?: "info" | "success" | "error") => void;
 }) {
   // 🔹 Formularzustände
   const [title, setTitle] = useState("");
@@ -36,7 +36,7 @@ export default function TaskForm({
       setStatus("offen");
       setDueDate("");
 
-      notify("Aufgabe erstellt ", "success"); 
+      notify("Aufgabe erstellt ", "success");
     } catch (err: any) {
       const raw =
         err?.response?.data?.title?.[0] ||
@@ -48,13 +48,13 @@ export default function TaskForm({
           ? "Eine Aufgabe mit diesem Titel existiert bereits."
           : raw;
 
-      notify(msg, "error"); // 
+      notify(msg, "error"); //
     } finally {
       setLoading(false);
     }
   }
 
-  // 🔹 UI – volle Breite der Seiten-Container 
+  // 🔹 UI – volle Breite der Seiten-Container
   return (
     <form
       onSubmit={handleSubmit}
@@ -68,7 +68,6 @@ export default function TaskForm({
       <h3 className="text-xl font-semibold mb-4 text-blue-700">
         Neue Aufgabe hinzufügen
       </h3>
-
 
       <input
         className="border border-blue-200 rounded-lg p-2 w-full mb-3

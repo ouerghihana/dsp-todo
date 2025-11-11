@@ -19,7 +19,7 @@ export default function TaskList() {
     tasks,
     loading,
     error,
-    
+
     counts,
     handleCreated,
     handleNext,
@@ -36,7 +36,6 @@ export default function TaskList() {
     toasts,
     dismiss,
     show,
-    
   } = useTasks();
 
   // 🔹 UI-Zustände für Filter/Suche/Sortierung
@@ -78,11 +77,13 @@ export default function TaskList() {
       )}
 
       {/* Formular (neue Aufgabe) */}
-<TaskForm onCreated={handleCreated} notify={show} />
+      <TaskForm onCreated={handleCreated} notify={show} />
 
       {/* Liste */}
       {visible.length === 0 ? (
-        <p className="text-gray-500 text-center">Keine Aufgaben in dieser Ansicht</p>
+        <p className="text-gray-500 text-center">
+          Keine Aufgaben in dieser Ansicht
+        </p>
       ) : (
         <ul className="space-y-3">
           {visible.map((task) => (

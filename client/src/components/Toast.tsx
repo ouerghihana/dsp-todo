@@ -1,4 +1,3 @@
-
 // Simple Toast – erscheint unten rechts und verschwindet automatisch
 
 export function Toast({ msg }: { msg: string }) {

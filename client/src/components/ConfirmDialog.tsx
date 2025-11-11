@@ -10,8 +10,11 @@ type Props = {
 };
 
 export default function ConfirmDialog({
-  open, title = "Bestätigen", message = "Sind Sie sicher?",
-  onCancel, onConfirm
+  open,
+  title = "Bestätigen",
+  message = "Sind Sie sicher?",
+  onCancel,
+  onConfirm,
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -24,7 +27,10 @@ export default function ConfirmDialog({
   }, [open]);
 
   return (
-    <dialog ref={ref} className="rounded-2xl p-0 backdrop:bg-black/40 shadow-2xl">
+    <dialog
+      ref={ref}
+      className="rounded-2xl p-0 backdrop:bg-black/40 shadow-2xl"
+    >
       <div className="p-6 w-[420px]">
         <h3 className="text-lg font-semibold mb-2">{title}</h3>
         <p className="text-gray-700 mb-4">{message}</p>

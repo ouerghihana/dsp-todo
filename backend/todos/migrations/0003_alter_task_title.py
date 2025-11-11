@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('todos', '0002_remove_task_is_done_task_status'),
+        ("todos", "0002_remove_task_is_done_task_status"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='task',
-            name='title',
+            model_name="task",
+            name="title",
             field=models.CharField(max_length=200, unique=True),
         ),
     ]

@@ -5,7 +5,7 @@ import type { Task } from "../lib/types";
 type Props = {
   value: "all" | Task["status"];
   onChange: (v: "all" | Task["status"]) => void;
-  counts?: Partial<Record<"all" | Task["status"], number>>; 
+  counts?: Partial<Record<"all" | Task["status"], number>>;
 };
 
 const labels: Record<"all" | Task["status"], string> = {
@@ -16,7 +16,12 @@ const labels: Record<"all" | Task["status"], string> = {
 };
 
 export default function FilterTabs({ value, onChange, counts }: Props) {
-  const keys: Array<"all" | Task["status"]> = ["all", "offen", "in_bearbeitung", "erledigt"];
+  const keys: Array<"all" | Task["status"]> = [
+    "all",
+    "offen",
+    "in_bearbeitung",
+    "erledigt",
+  ];
 
   return (
     <div className="flex gap-2 mb-4">

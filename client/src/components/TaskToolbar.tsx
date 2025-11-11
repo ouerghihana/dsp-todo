@@ -6,7 +6,12 @@ import SearchBar from "./SearchBar";
 import SortDropdown from "./SortDropdown";
 import type { SortDir, SortKey } from "../hooks/useVisibleTasks";
 
-type Counts = { all: number; offen: number; in_bearbeitung: number; erledigt: number };
+type Counts = {
+  all: number;
+  offen: number;
+  in_bearbeitung: number;
+  erledigt: number;
+};
 
 export default function TaskToolbar({
   filter,
